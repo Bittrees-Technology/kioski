@@ -193,9 +193,11 @@ export const listingTranslations = {
   "Invalid market update": ["Atualização de mercado inválida", "Actualización de mercado no válida", "Modification du marché invalide", "Ungültige Marktänderung", "市场更新无效"],
 
   'Privacy Notice': ['Aviso de privacidade','Aviso de privacidad','Avis de confidentialité','Datenschutzhinweise','隐私声明'],
-  'The privacy notice is available in English.': ['O aviso de privacidade está disponível em inglês.','El aviso de privacidad está disponible en inglés.','L’avis de confidentialité est disponible en anglais.','Die Datenschutzhinweise sind auf Englisch verfügbar.','隐私声明提供英文版本。'],
   'Terms of Use': ['Termos de utilização','Condiciones de uso','Conditions d’utilisation','Nutzungsbedingungen','使用条款'],
-  'The terms are available in English.': ['Os termos estão disponíveis em inglês.','Las condiciones están disponibles en inglés.','Les conditions sont disponibles en anglais.','Die Bedingungen sind auf Englisch verfügbar.','使用条款提供英文版本。'],
+  'On this page': ['Nesta página','En esta página','Sur cette page','Auf dieser Seite','本页目录'],
+  'Contact Bittrees': ['Contacte a Bittrees','Contacta con Bittrees','Contactez Bittrees','Kontaktieren Sie Bittrees','请联系 Bittrees'],
+  ' for privacy questions or to request access, correction, or deletion.': [' para esclarecer questões de privacidade ou pedir acesso, retificação ou apagamento dos dados.',' si tienes preguntas sobre privacidad o quieres solicitar acceso, rectificación o eliminación de datos.',' pour toute question de confidentialité ou pour demander l’accès à vos données, leur rectification ou leur effacement.',' bei Datenschutzfragen oder wenn Sie Auskunft, Berichtigung oder Löschung beantragen möchten.','，咨询隐私问题或请求访问、更正或删除个人信息。'],
+  ' for questions or legal notices.': [' se tiver dúvidas ou quiser enviar notificações legais.',' si tienes preguntas o quieres enviar una notificación legal.',' pour toute question ou pour transmettre une notification juridique.',' bei Fragen oder für rechtliche Mitteilungen.','，咨询相关问题或发送法律通知。'],
   'Kioski home': ['Página inicial do Kioski','Inicio de Kioski','Accueil de Kioski','Kioski-Startseite','Kioski 首页'],
   "Listing ratings": ["Avaliações do anúncio", "Valoraciones del anuncio", "Notes de l’annonce", "Angebotsbewertungen", "商品评分"],
   "Vendor ratings": ["Avaliações do vendedor", "Valoraciones del vendedor", "Notes du vendeur", "Verkäuferbewertungen", "卖家评分"],

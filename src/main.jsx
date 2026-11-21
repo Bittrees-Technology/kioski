@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {LoginPanel, EmailSignIn, EthereumSignIn} from './shared/login/LoginPanel.jsx';
 import {useSharedSignIn} from '../shared/sso/useSharedSignIn.jsx';
@@ -16,10 +16,9 @@ import {ForwardingSettings,SellerChatControls,SpamReports} from './chat-safety.j
 import {SiteFooter,SiteHeader} from './site-chrome.jsx';
 import {Rating, Vendor, VendorPhotoSettings} from './vendor.jsx';
 import {listingPath,marketPath,publicRoute,vendorPath} from '../shared/public-routes.mjs';
-import {LegalPage} from './legal-page.jsx';
-import {privacyIntro,privacyPath,privacyTitle} from '../shared/privacy.mjs';
-import {termsIntro,termsPath,termsTitle} from '../shared/terms.mjs';
-import {absolute,browseMetadata,listingMetadata} from '../shared/discovery-head.mjs';
+import {privacyPath,privacyTitle} from '../shared/privacy.mjs';
+import {termsPath} from '../shared/terms.mjs';
+import {browseMetadata,listingMetadata} from '../shared/discovery-head.mjs';
 import {DiscoveryHead,useDiscoveryHead} from './discovery-head.jsx';
 import {marketGroups} from '../shared/market-directory.mjs';
 import {LocationLabel} from './location-fields.jsx';
@@ -28,6 +27,8 @@ import {MarketDirectory} from './market-directory.jsx';
 import {AppearanceSettings,useAppearance} from './appearance.jsx';
 import {AgentAccess} from './agent-access.jsx';
 import './style.css';
+
+const LegalPage = lazy(() => import('./legal-page.jsx'));
 
 function SignIn({methods, onSignIn}) {
   const {locale, t} = useLocale();
@@ -475,11 +476,10 @@ function App() {
     catch(error) {setNotice(error.message);}
   }
   const homeHref = path('/', place);
+  const legalView = view==='terms'||view==='privacy';
   return <>
-    {view !== 'browse' && view !== 'vendor' && <DiscoveryHead metadata={{
-      terms:{title:termsTitle+' | Kioski',text:termsIntro,canonical:absolute(termsPath)},
-      privacy:{title:privacyTitle+' | Kioski',text:privacyIntro,canonical:absolute(privacyPath)},
-      report:{title:'Report a listing or seller | Kioski'},
+    {view !== 'browse' && view !== 'vendor' && !legalView && <DiscoveryHead metadata={{
+      report:{title:t('Report a listing or seller')+' | Kioski'},
       moderate:{title:'Moderation | Kioski'}
     }[view] || {title:'Kioski'}} />}
     <SiteHeader {...{view,account,go,signIn,signOut,place,homeHref}} onLocation={updateLocation} access={roleAccess} cartCount={cart.entries.length}/>
@@ -492,7 +492,7 @@ function App() {
         <button className="back" type="button" onClick={() => history.state?.fromResults ? history.back() : go('browse')}>{t('Back to listings')}</button>
         <Listing key={listing} openVendor={id=>go('vendor',id)} canFlag={session?.listingFlags} {...{listing, account, signIn, openThread, changed, cart}} />
       </> : <Browse key={browseRevision} open={id => go('browse', id)} revision={revision} cart={cart} {...{place,changeLocation}} />)}
-      {(view==='terms'||view==='privacy')&&<LegalPage privacy={view==='privacy'}/>}
+      {legalView&&<Suspense fallback={<p role="status">{t('Loading…')}</p>}><LegalPage kind={view}/></Suspense>}
       {view==='vendor'&&vendor&&<Vendor key={vendor} id={vendor} openListing={id=>go('browse',id)} {...{account,signIn,cart,revision}} />}
       {view==='report'&&<PublicReport/>}
       {view==='settings'&&<AppearanceSettings {...{account,appearance}} ready={session!==null || Boolean(error)}/>}

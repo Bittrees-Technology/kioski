@@ -157,6 +157,8 @@ label { display: grid; gap: .35rem; font-weight: 650; }
   .footer-links { justify-content:start; }
 }
 .terms-page { max-width:48rem; margin-inline:auto; overflow-wrap:anywhere; }
+.terms-page h1 { font-size:clamp(1.5rem,5vw,2rem); }
+.terms-page :is(h1,h2) { hyphens:auto; }
 .terms-page nav ul { margin-block:.3rem; padding-inline-start:1.25rem; }
 .terms-page nav a { display:inline-block; padding-block:.3rem; }
 .terms-page section { scroll-margin-block-start:1rem; }

@@ -4,6 +4,7 @@ import {verificationEmail} from '../lib/verification-email.mjs';
 import {categoryLabel, categoryTemplates} from '../shared/category-templates.mjs';
 import {portuguese} from '../src/portuguese.mjs';
 import {languages, translate} from '../src/translations.mjs';
+import {legalDocument} from '../src/legal/documents.mjs';
 
 test('each marketplace language covers the interface, category suggestions and verification email', () => {
   const sharedSpellings = {fr: new Set(['Description', 'Active']), de: new Set(['Moderation'])};
@@ -33,4 +34,28 @@ test('each marketplace language covers the interface, category suggestions and v
     assert.match(email.text, /12345678/);
   }
   assert.deepEqual(verificationEmail('unknown', '12345678'), verificationEmail('en', '12345678'));
+});
+
+test('every language has complete policies and translated footer and report links', () => {
+  const labels = ['Terms', 'Privacy', 'Report a problem', 'Report a listing or seller', 'On this page',
+    'Contact Bittrees', 'Listing or seller profile link', 'Reason', 'Send report', 'Report sent for review.',
+    ' for privacy questions or to request access, correction, or deletion.', ' for questions or legal notices.'];
+  for (const locale of Object.keys(languages).filter(key => key !== 'en')) {
+    for (const label of labels) assert.notEqual(translate(locale,label),label,locale + ': ' + label);
+    for (const kind of ['terms','privacy']) {
+      const source = legalDocument(kind,'en');
+      const policy = legalDocument(kind,locale);
+      assert.equal(policy.lang,locale);
+      assert.equal(policy.path,source.path);
+      assert.notEqual(policy.title,source.title);
+      assert.ok(policy.intro.trim() && policy.intro!==source.intro);
+      assert.deepEqual(policy.sections.map(section=>section.id),source.sections.map(section=>section.id));
+      policy.sections.forEach(({title,paragraphs},index) => {
+        const original = source.sections[index];
+        assert.ok(title.trim() && title!==original.title);
+        assert.equal(paragraphs.length,original.paragraphs.length);
+        paragraphs.forEach((text,i)=>assert.ok(text.trim() && text!==original.paragraphs[i]));
+      });
+    }
+  }
 });
