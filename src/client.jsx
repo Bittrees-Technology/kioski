@@ -3,13 +3,27 @@ import {useLocale} from './locale.jsx';
 import {formatPriceUnits,priceUnits} from '../shared/currencies.mjs';
 
 export async function api(path, {data, signal} = {}) {
-  const response = await fetch('/api/' + path, {
-    signal, cache: 'no-store',
-    ...(data === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
-  });
+  let response;
+  try {
+    response = await fetch('/api/' + path, {
+      signal, cache: 'no-store',
+      ...(data === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
+    });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw Error('Kioski is temporarily unavailable.');
+  }
   const value = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(Error(value.error || 'Kioski is temporarily unavailable.'), {status: response.status});
   return value;
+}
+
+export function FilePicker({label, ...input}) {
+  const {t} = useLocale();
+  return <label className="file-picker">
+    <input className="visually-hidden" type="file" {...input}/>
+    <span>{t(label)}</span>
+  </label>;
 }
 
 export function path(route, query) {
@@ -80,7 +94,7 @@ export function Paged({route, query = {}, cursor = 'before', empty, render, revi
   </>;
 }
 
-export function ActionForm({children, onSubmit, className, button, complete}) {
+export function ActionForm({children, onSubmit, className, button, complete='Saved.'}) {
   const {t} = useLocale();
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState('');
@@ -94,7 +108,7 @@ export function ActionForm({children, onSubmit, className, button, complete}) {
     setError(false);
     try {
       await onSubmit(Object.fromEntries(new FormData(form)), form);
-      setFeedback(complete || 'Saved.');
+      setFeedback(complete);
     } catch (err) {
       setFeedback(err.message);
       setError(true);

@@ -59,3 +59,18 @@ test('every language has complete policies and translated footer and report link
     }
   }
 });
+
+test('seller desk, saved items, chat and sign-in feedback are localized', () => {
+  const labels = [
+    'Seller desk','New listing','Listing editor','Choose a valid listing action','Choose each photo once',
+    'Choose a photo','Add photos','Choose a profile photo','Choose CSV file','Draft saved.','Website (optional)',
+    'Saved items','Could not check availability. Your items are still saved.','Unavailable items',
+    'Kioski Chat','Cancel','Send reply','Message sent.','Choose a block action.',
+    'Choose a forwarding preference.','Your sign-in email is already verified.',
+    'Wallet sign-in was cancelled.','Could not sign in with Ethereum. Try again.',
+    'Kioski is temporarily unavailable.','Page unavailable'
+  ];
+  for (const locale of Object.keys(languages).filter(key=>key!=='en')) {
+    for (const label of labels) assert.notEqual(translate(locale,label),label,locale+': '+label);
+  }
+});

@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {api,Paged,path,price,Search,useResource} from './client.jsx';
+import {api,FilePicker,Paged,path,price,Search,useResource} from './client.jsx';
 import {useLocale} from './locale.jsx';
 import {ipfsPhotoUrl,photoMaxBytes,photoTypes,photoUrl} from '../shared/listing-media.mjs';
 import {listingPath} from '../shared/public-routes.mjs';
@@ -119,8 +119,7 @@ function PhotoEditor({id,photos,onChange,enabled,onBusy,locked}) {
   const canUpload=enabled&&!locked&&photos.length+uploads.length<6;
   return <fieldset className="listing-fields"><legend>{t('Photos')}</legend>
     <p className="muted">{t(enabled?'Up to six JPEG, PNG, or WebP photos. Maximum 3 MB each.':'Photo uploads are unavailable.')}</p>
-    {enabled&&<label className="upload-field">{t('Add photos')}<input type="file" multiple
-      accept={photoTypes.join(',')} disabled={!canUpload} onChange={select}/></label>}
+    {enabled&&<FilePicker label="Add photos" multiple accept={photoTypes.join(',')} disabled={!canUpload} onChange={select}/>}
     {limitNotice&&<p role="alert">{t('Choose up to six photos')}</p>}
     <ul className="photo-editor-list">{photos.map((photo,index)=><li key={photo.id}>
       <ListingPhoto photo={photo}/>

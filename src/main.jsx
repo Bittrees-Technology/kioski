@@ -65,12 +65,15 @@ function SignIn({methods, onSignIn}) {
   const wallet = methods.wallet ? <EthereumSignIn t={t} busy={busy} onClick={() => run(async () => {
     const provider = window.ethereum;
     if (!provider?.request) throw Error('Open Kioski in a browser with an Ethereum wallet.');
-    const [address] = await provider.request({method: 'eth_requestAccounts'});
+    const walletError = error => {
+      throw Error(error?.code===4001 ? 'Wallet sign-in was cancelled.' : 'Could not sign in with Ethereum. Try again.');
+    };
+    const [address] = await Promise.resolve().then(()=>provider.request({method:'eth_requestAccounts'})).catch(walletError);
     if (!address) throw Error('Select an account in your wallet.');
     const [{signInProof}, challenge] = await Promise.all([
       import('./wallet-sign-in.mjs'), api('auth/nonce', {data: {}})
     ]);
-    await api('auth/wallet', {data: await signInProof(provider, address, challenge)});
+    await api('auth/wallet', {data:await signInProof(provider,address,challenge).catch(walletError)});
     onSignIn();
   })} /> : null;
   const returnTo = location.pathname + location.search;
@@ -114,8 +117,11 @@ function Browse({open,revision,cart,place,changeLocation}) {
   const selected=useResource(address?path('market',{slug:address}):null);
   const [picked,setPicked]=useState(null);
   const market = picked || (address ? selected.result : null);
+  const metadata = browseMetadata(market);
+  const marketName = market && t(marketGroups[market.market_group]?.label || market.name);
+  if (locale!=='en') metadata.title = marketName ? marketName+' | Kioski' : t('Kioski · Marketplace for goods');
   useDiscoveryHead(address && !market?.approved ?
-    {title:selected.error || market ? 'Page unavailable | Kioski' : 'Kioski'} : browseMetadata(market),
+    {title:selected.error || market ? t('Page unavailable')+' | Kioski' : 'Kioski'} : metadata,
     address && !market && !selected.error ? marketPath(address) : undefined);
   const [category,setCategory]=useState(null);
   const [template,setTemplate]=useState(()=>{
@@ -185,7 +191,7 @@ function Browse({open,revision,cart,place,changeLocation}) {
 function Listing({listing, account, signIn, openThread, changed, cart, canFlag, openVendor}) {
   const {locale, t} = useLocale();
   const {result: item, error} = useResource(path('listing', {id: listing}));
-  useDiscoveryHead(item ? listingMetadata(item) : {title:error ? 'Page unavailable | Kioski' : 'Kioski'},
+  useDiscoveryHead(item ? listingMetadata(item) : {title:error ? t('Page unavailable')+' | Kioski' : 'Kioski'},
     !item && !error ? listingPath(listing) : undefined);
   const [messageId] = useState(() => crypto.randomUUID());
   const [flagged, setFlagged] = useState(false);
@@ -279,6 +285,7 @@ function Inbox({thread, folder, openThread, showFolder, revision, changed}) {
   const [reportMessage,setReportMessage] = useState(null);
   const [folderBusy,setFolderBusy] = useState(false);
   const [folderError,setFolderError] = useState('');
+  const [replySent,setReplySent] = useState(false);
   const {result, error, status} = useResource(thread ? path('thread', {id: thread, before}) : null, revision);
   async function moveChat(action) {
     if (folderBusy || !result) return;
@@ -344,14 +351,16 @@ function Inbox({thread, folder, openThread, showFolder, revision, changed}) {
         {result.next && <button type="button" onClick={() => setBefore(result.next)}>{t('Older messages')}</button>}
         {before && <button type="button" onClick={() => setBefore(null)}>{t('Latest messages')}</button>}
         {result.blocked&&<p role="status">{t('Messaging is blocked for this conversation.')}</p>}
-        {!result.blocked&&<ActionForm button="Send reply" complete="Message sent." onSubmit={async (data, form) => {
+        {!result.blocked&&<ActionForm button="Send reply" complete="" onSubmit={async (data, form) => {
+          setReplySent(false);
           await api('reply', {data: {...data, thread, messageId}}); form.reset();
-          setBefore(null); setMessageId(crypto.randomUUID()); changed();
+          setBefore(null); setMessageId(crypto.randomUUID()); setReplySent(true); changed();
         }}>
           <label>{t('Reply')}<textarea name="message" required minLength={2} maxLength={2000} rows={3} /></label>
         </ActionForm>}
         {!result.buying&&<SellerChatControls {...{thread,result,changed,reportMessage}} clearReport={()=>setReportMessage(null)}/>}
       </>}
+      {replySent&&<p role="status" className="success">{t('Message sent.')}</p>}
     </>}
   </section>;
 }
@@ -477,11 +486,12 @@ function App() {
   }
   const homeHref = path('/', place);
   const legalView = view==='terms'||view==='privacy';
+  const pageTitle = {report:'Report a listing or seller', moderate:'Moderation', cart:'Saved items', inbox:'Inbox',
+    sell:'Seller desk', settings:'Appearance', roles:'Manage roles', 'agent-access':'Agent access', 'sign-in':'Sign in'}[view];
   return <>
     {view !== 'browse' && view !== 'vendor' && !legalView && <DiscoveryHead metadata={{
-      report:{title:t('Report a listing or seller')+' | Kioski'},
-      moderate:{title:'Moderation | Kioski'}
-    }[view] || {title:'Kioski'}} />}
+      title:pageTitle ? t(pageTitle)+' | Kioski' : 'Kioski'
+    }} />}
     <SiteHeader {...{view,account,go,signIn,signOut,place,homeHref}} onLocation={updateLocation} access={roleAccess} cartCount={cart.entries.length}/>
     <main>
       {notice && <p role="alert">{t(notice)}</p>}

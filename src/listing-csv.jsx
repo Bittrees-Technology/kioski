@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {api, path} from './client.jsx';
+import {api, FilePicker, path} from './client.jsx';
 import {useLocale} from './locale.jsx';
 import {countryCodes} from '../shared/market-directory.mjs';
 import {currencyPrecision} from '../shared/currencies.mjs';
@@ -98,7 +98,7 @@ export function ListingCsv({Editor, ListingPlacement, changed, onClose}) {
       <p>{t('Download the template, replace the example, and add up to 30 goods. Review and publish each item separately.')}</p>
       <p className="muted">{t('Leave market and category blank to choose them during review. Use a currency code and a two-letter country code.')}</p>
       <a className="profile-link" href="/listing-template.csv" download="kioski-listing-template.csv">{t('Download CSV template')}</a>
-      <label>{t('Choose CSV file')}<input type="file" accept=".csv,text/csv" disabled={loading} onChange={load}/></label>
+      <FilePicker label="Choose CSV file" accept=".csv,text/csv" disabled={loading} onChange={load}/>
       {loading&&<p role="status">{t('Please wait…')}</p>}
       {error&&<p role="alert" className="error">{t(error)}</p>}
       <button type="button" className="back" disabled={loading} onClick={close}>{t('Back to your listings')}</button>

@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {ActionForm, api, Paged, path, price, useResource} from './client.jsx';
+import {ActionForm, api, FilePicker, Paged, path, price, useResource} from './client.jsx';
 import {useLocale} from './locale.jsx';
 import {categoryLabel} from '../shared/category-templates.mjs';
 import {listingPath,vendorPath,vendorPhotoPath} from '../shared/public-routes.mjs';
@@ -44,6 +44,7 @@ export function VendorPhotoSettings({photoId, changed}) {
   const {t} = useLocale();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [filename,setFilename] = useState('');
 
   async function update(form) {
     if (busy) return;
@@ -62,12 +63,13 @@ export function VendorPhotoSettings({photoId, changed}) {
       if (file) {
         const response = await fetch('/api/vendor-photo', {
           method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:file
-        });
+        }).catch(() => { throw Error('Photo upload failed. Try again.'); });
         if (!response.ok) {
           const error = await response.json().catch(() => ({}));
           throw Error(error.error || 'Kioski is temporarily unavailable.');
         }
         form.reset();
+        setFilename('');
       } else {
         await api('remove-vendor-photo', {data:{}});
       }
@@ -84,9 +86,9 @@ export function VendorPhotoSettings({photoId, changed}) {
     <h3>{t('Profile photo')}</h3>
     {photoId && <img className="vendor-photo" src={vendorPhotoPath(photoId)} width="96" height="96" alt=""/>}
     <form className="form" onSubmit={event => {event.preventDefault(); void update(event.currentTarget);}}>
-      <label>{t('Choose a profile photo')}
-        <input type="file" name="photo" accept={photoTypes.join(',')} required disabled={busy}/>
-      </label>
+      <FilePicker label="Choose a profile photo" name="photo" accept={photoTypes.join(',')} required disabled={busy}
+        onChange={event=>setFilename(event.currentTarget.files[0]?.name||'')}/>
+      {filename&&<p className="file-picker-filename" role="status">{filename}</p>}
       <p className="muted">{t('JPEG, PNG, or WebP. Maximum 3 MB.')}</p>
       <div className="listing-actions">
         <button className="primary" disabled={busy}>{t(busy ? 'Please wait…' : 'Upload profile photo')}</button>
@@ -100,7 +102,7 @@ export function VendorPhotoSettings({photoId, changed}) {
 export function Vendor({id, account, signIn, cart, revision, openListing}) {
   const {locale, t} = useLocale();
   const {result: vendor, error} = useResource(path('vendor',{id}), revision);
-  useDiscoveryHead(vendor ? vendorMetadata(vendor) : {title:error ? 'Page unavailable | Kioski' : 'Kioski'},
+  useDiscoveryHead(vendor ? vendorMetadata(vendor) : {title:error ? t('Page unavailable')+' | Kioski' : 'Kioski'},
     !vendor && !error ? vendorPath(id) : undefined);
   if (error) return <p role="alert">{t(error)}</p>;
   if (!vendor) return <p role="status">{t('Loading…')}</p>;

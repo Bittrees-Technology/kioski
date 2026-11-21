@@ -288,7 +288,14 @@ label { display: grid; gap: .35rem; font-weight: 650; }
 .photo-editor-list .photo-thumb { width:4.5rem; height:4.5rem; object-fit:cover; }
 .photo-editor-list label { margin:.3rem 0; }
 .upload-status li { display:flex; gap:.5rem; flex-wrap:wrap; overflow-wrap:anywhere; margin:.45rem 0; }
-.upload-field input { max-width:100%; }
+.file-picker { display:inline-grid; position:relative; justify-self:start; max-width:100%; cursor:pointer; }
+.file-picker span {
+  display:inline-flex; align-items:center; min-height:44px; padding:.45rem .75rem;
+  color:var(--ink); background:var(--paper); border:1px solid var(--control-edge); border-radius:.4rem; overflow-wrap:anywhere;
+}
+.file-picker input:focus-visible + span { outline:2px solid var(--ink); outline-offset:3px; }
+.file-picker input:disabled + span { opacity:.5; cursor:default; }
+.file-picker-filename { margin:0; overflow-wrap:anywhere; }
 @media (max-width: 760px) {
   .inventory-row { grid-template-columns:minmax(0,1fr) minmax(0,.45fr); }
   .inventory-row > .listing-actions { grid-column:1 / -1; }
