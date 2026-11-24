@@ -68,6 +68,7 @@ export default {
       storage: [
         'Cookies, Browserspeicher und Aufbewahrung',
         'Kioski verwendet Cookies für die Anmeldung, die Sitzungssicherheit und die Einstellungen zur gemeinsamen Anmeldung. Ihr Browser speichert Ihre Sprache und gespeicherte Artikel lokal und kann sich kürzlich ausgewählte Angebote für die Dauer der Browsersitzung merken. Sie können diese Einstellungen in Ihrem Browser löschen.',
+        'Wenn Sie auf der Kioski-Startseite zustimmen, verwendet Google Analytics Cookies und erhält die öffentliche Seitenadresse und Browserdaten, um Besuche zu messen. Ihre Auswahl können Sie in den Analyseeinstellungen auf der Startseite ändern.',
         'Anmeldeprüfungen und Sitzungen laufen gemäß ihren Sicherheitseinstellungen ab. Konto-, Angebots-, Chat-, Bewertungs- und Moderationsdaten können so lange aufbewahrt werden, wie es zur Erbringung des Dienstes, zur Missbrauchsprävention, zur Beilegung von Streitigkeiten und zur Erfüllung gesetzlicher Pflichten nötig ist. Mit der Abmeldung endet die Sitzung. Sie können freiwillige Kontaktdaten im Verkäuferbereich entfernen und die Weiterleitung im Posteingang deaktivieren. Das Löschen von Daten bei Kioski kann Kopien, die bereits per E-Mail versendet oder über IPFS veröffentlicht wurden, nicht zurückholen.'
       ],
       rights: [

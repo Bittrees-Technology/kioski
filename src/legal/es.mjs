@@ -68,6 +68,7 @@ export default {
       storage: [
         'Cookies, almacenamiento del navegador y conservación',
         'Kioski utiliza cookies para el inicio de sesión, la seguridad de las sesiones y las preferencias de inicio de sesión compartido. Tu navegador guarda localmente el idioma y los artículos guardados y puede recordar los anuncios elegidos recientemente durante la sesión del navegador. Puedes eliminar estas preferencias en la configuración del navegador.',
+        'Si das tu consentimiento en la página de inicio de Kioski, Google Analytics utiliza cookies y recibe la dirección pública de la página y datos del navegador para medir las visitas. Puedes cambiar tu elección en las preferencias de análisis de la página de inicio.',
         'Los desafíos de inicio de sesión y las sesiones caducan según su configuración de seguridad. Los registros de cuentas, anuncios, chats, valoraciones y moderación pueden conservarse el tiempo necesario para prestar el servicio, prevenir abusos, gestionar disputas y cumplir obligaciones legales. Cerrar sesión pone fin a la sesión. Puedes eliminar datos de contacto opcionales en el panel de vendedor y desactivar el reenvío en la bandeja de mensajes. Eliminar datos de Kioski no permite retirar las copias que ya se hayan enviado por correo o publicado mediante IPFS.'
       ],
       rights: [

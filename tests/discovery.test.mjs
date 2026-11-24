@@ -8,6 +8,18 @@ const listing = '10000000-1000-4000-8000-100000000001';
 const vendor = '10000000-1000-4000-8000-100000000002';
 const render = (path, sql) => discovery(sql, new URL(path, canonicalOrigin), () => template);
 
+test('the clean storefront alone allows the consent-gated analytics tag', async () => {
+  const sql = async () => [{slug:'tools',name:'Tools'}];
+  const home = await render('/', sql);
+  assert.match(home.headers.get('content-security-policy'), /www\.googletagmanager\.com\/gtag\//);
+  assert.match(await home.text(), /data-google-analytics-only="true"/);
+  for (const path of ['/?inbox=1', '/?saved=1', '/?utm_source=link', '/privacy', '/report']) {
+    const page = await render(path, sql);
+    assert.doesNotMatch(page.headers.get('content-security-policy'), /googletagmanager|google-analytics/);
+    assert.doesNotMatch(await page.text(), /data-google-analytics-only/);
+  }
+});
+
 test('the public homepage has one canonical URL and a branded large sharing card', async () => {
   const result = await render('/?country=PT&city=Lisbon', async () => [{slug:'tools',name:'Tools'}]);
   const markup = await result.text();

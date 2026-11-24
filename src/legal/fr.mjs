@@ -68,6 +68,7 @@ export default {
       storage: [
         'Cookies, stockage dans le navigateur et conservation',
         'Kioski utilise des cookies pour la connexion, la sécurité des sessions et les préférences de connexion commune. Votre navigateur conserve localement votre langue et vos articles enregistrés, et peut mémoriser les annonces sélectionnées récemment pendant la session du navigateur. Vous pouvez effacer ces choix dans les paramètres du navigateur.',
+        'Si vous donnez votre accord sur la page d’accueil de Kioski, Google Analytics utilise des cookies et reçoit l’adresse publique de la page et des données du navigateur pour mesurer les visites. Vous pouvez modifier votre choix dans les préférences d’analyse de la page d’accueil.',
         'Les demandes de vérification de connexion et les sessions expirent selon leurs paramètres de sécurité. Les données relatives aux comptes, annonces, messages, évaluations et actes de modération peuvent être conservées le temps nécessaire pour fournir le service, prévenir les abus, traiter les litiges et respecter les obligations légales. Se déconnecter met fin à la session. Vous pouvez supprimer les coordonnées facultatives dans l’espace vendeur et désactiver le transfert dans la messagerie. La suppression de données sur Kioski ne permet pas de retirer les copies déjà envoyées par e-mail ou publiées via IPFS.'
       ],
       rights: [
