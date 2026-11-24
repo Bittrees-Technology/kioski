@@ -13,9 +13,10 @@ test('the clean storefront alone allows the consent-gated analytics tag', async 
   const home = await render('/', sql);
   assert.match(home.headers.get('content-security-policy'), /www\.googletagmanager\.com\/gtag\//);
   assert.match(await home.text(), /data-google-analytics-only="true"/);
+  assert.ok(home.headers.get('content-security-policy').includes('frame-src https://insights.bittrees.org/analytics-preferences.html'));
   for (const path of ['/?inbox=1', '/?saved=1', '/?utm_source=link', '/privacy', '/report']) {
     const page = await render(path, sql);
-    assert.doesNotMatch(page.headers.get('content-security-policy'), /googletagmanager|google-analytics/);
+    assert.doesNotMatch(page.headers.get('content-security-policy'), /googletagmanager|google-analytics|analytics-preferences\.html/);
     assert.doesNotMatch(await page.text(), /data-google-analytics-only/);
   }
 });
