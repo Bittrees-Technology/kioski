@@ -47,7 +47,7 @@ export const privacySections = [
     title: 'Cookies, browser storage, and retention',
     paragraphs: [
       'Kioski uses cookies for sign-in, session security, and shared sign-in preferences. Your browser stores your language and saved items locally and can remember recent listing selections for the browser session. You can clear these choices through your browser settings.',
-      'If you opt in on the Kioski homepage, Google Analytics uses cookies and receives the public page address and browser data to measure visits. The analytics preferences on the homepage let you change your choice.',
+      'If you opt in on the Kioski homepage, Google Analytics uses cookies and receives the public page address and browser data to measure visits. You can change your choice on the analytics preferences page hosted by Bittrees Insights.',
       'Sign-in challenges and sessions expire according to their security settings. Account, listing, chat, rating, and moderation records may be kept as needed to provide the service, prevent abuse, handle disputes, and meet legal obligations. Signing out ends the session. You can remove optional contact details in Seller Desk and turn off forwarding in Inbox. Removing data from Kioski cannot recall copies already sent by email or published through IPFS.'
     ]
   },
